@@ -1,0 +1,503 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cucumber Leaf Screening</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9, #dceee2);
+    margin: 0;
+    padding: 25px 15px;
+    color: #26352b;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+}
+
+h1 {
+    color: #176b3a;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718078;
+    margin-bottom: 25px;
+}
+
+.developer {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border: 1px solid #b7dfc1;
+    border-radius: 16px;
+}
+
+.developer .label {
+    color: #55745e;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.developer h2 {
+    color: #176b3a;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.developer .role {
+    color: #55745e;
+    font-size: 13px;
+}
+
+.about {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f7fbf7;
+    border: 1px solid #dcebdd;
+    border-radius: 15px;
+}
+
+.about h2 {
+    color: #176b3a;
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.about p {
+    color: #58675d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.info-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e3eee4;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item strong {
+    color: #176b3a;
+}
+
+.upload-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f7fbf7;
+    border: 1px solid #e0eee2;
+    border-radius: 15px;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    background: #f5faf6;
+    border: 1px dashed #81b88f;
+    border-radius: 10px;
+}
+
+button {
+    background: linear-gradient(135deg, #198754, #116b3c);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #19875444;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0;
+}
+
+.stat-card {
+    width: 100%;
+    background: #edf7ef;
+    border: 1px solid #c8e6c9;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #176b3a;
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.stat-card p {
+    color: #55745e;
+    font-size: 13px;
+    margin: 0;
+}
+
+.result {
+    padding: 22px;
+    border-radius: 16px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.healthy {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+}
+
+.affected {
+    background: #fff0ed;
+    border: 1px solid #ffc2b8;
+}
+
+.healthy h2 {
+    color: #176b3a;
+}
+
+.affected h2 {
+    color: #c0392b;
+}
+
+.result h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 12px;
+    background: white;
+}
+
+.confidence-bar {
+    height: 12px;
+    background: #dce5dd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: #198754;
+    border-radius: 20px;
+}
+
+.history-title {
+    color: #176b3a;
+    margin-top: 30px;
+    border-bottom: 2px solid #e4eee5;
+    padding-bottom: 10px;
+}
+
+.history {
+    background: #f7faf7;
+    border-left: 4px solid #198754;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 9px;
+    line-height: 1.7;
+}
+
+.history.affected-history {
+    border-left-color: #d9534f;
+}
+
+.small {
+    color: #718078;
+    font-size: 13px;
+}
+
+.error {
+    color: #c0392b;
+    background: #fff0ed;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #87958a;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#198754">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ðŸŒ¿ Cucumber Leaf Screening</h1>
+    <p class="subtitle">AI-Based Leaf Health Detection System</p>
+
+    <div class="developer">
+        <p class="label">Developed by</p>
+        <h2>Muhammad Kashif</h2>
+        <p class="role">Project Developer</p>
+    </div>
+
+    <!-- About Project Section -->
+    <div class="about">
+
+        <h2>ðŸ“˜ About Our Project</h2>
+
+        <p>
+            This project is designed to screen cucumber leaf images
+            using Deep Learning and an IoT-enabled web-based system.
+            Users can upload a cucumber leaf image and receive an
+            automated health classification.
+        </p>
+
+        <div class="info-item">
+            <strong>Project Title:</strong><br>
+            Design and Evaluation of an IoT-Enabled Cucumber Leaf
+            Health Screening System Using Data-Efficient Deep Learning
+        </div>
+
+        <div class="info-item">
+            <strong>Deep Learning Model:</strong><br>
+            MobileNetV2
+        </div>
+
+        <div class="info-item">
+            <strong>Classification:</strong><br>
+            Healthy Leaves / Visibly Affected Leaves
+        </div>
+
+        <div class="info-item">
+            <strong>Input:</strong><br>
+            Cucumber leaf image uploaded from a mobile phone or computer
+        </div>
+
+        <div class="info-item">
+            <strong>Output:</strong><br>
+            Predicted class and confidence score
+        </div>
+
+        <div class="info-item">
+            <strong>Development Technologies:</strong><br>
+            Python, TensorFlow, Flask, MobileNetV2 and HTML/CSS
+        </div>
+
+        <div class="info-item">
+            <strong>System Purpose:</strong><br>
+            To provide an accessible image-based screening tool
+            for cucumber leaf health classification.
+        </div>
+
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>TOTAL PREDICTIONS</p>
+            <h2 id="totalPredictions">0</h2>
+        </div>
+    </div>
+
+    <div class="upload-section">
+        <h3>Upload Cucumber Leaf Image</h3>
+        <input type="file" id="imageInput" accept="image/*">
+        <button type="button" id="predictButton">Upload & Predict</button>
+        <p id="statusMessage" class="small"></p>
+    </div>
+
+    <div id="resultSection" class="result" style="display:none;">
+        <h2 id="predictionResult"></h2>
+        <h3>Confidence: <span id="confidenceValue"></span>%</h3>
+        <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceBar"></div>
+        </div>
+        <img id="previewImage" style="max-width:100%;">
+        <p class="small" id="predictionDate"></p>
+    </div>
+
+    <h2 class="history-title">Prediction History</h2>
+    <div id="historyList">
+        <p class="small">No predictions yet.</p>
+    </div>
+
+    <div class="footer">
+        Cucumber Leaf Screening System
+        <br>
+        Developed by Muhammad Kashif
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script>
+let aiModel = null;
+
+async function loadAIModel() {
+    const status = document.getElementById("statusMessage");
+    try {
+        status.textContent = "Loading AI model...";
+        aiModel = await tf.loadGraphModel("./static/tfjs_model/model.json");
+        status.textContent = "AI model ready. Upload a cucumber leaf image.";
+    } catch (error) {
+        status.textContent = "Model loading failed: " + error.message;
+        console.error(error);
+    }
+}
+
+document.getElementById("predictButton").addEventListener("click", async () => {
+    const file = document.getElementById("imageInput").files[0];
+    const status = document.getElementById("statusMessage");
+
+    if (!file) {
+        status.textContent = "Please select an image first.";
+        return;
+    }
+
+    if (!aiModel) {
+        status.textContent = "AI model is not ready.";
+        return;
+    }
+
+    let inputTensor, outputTensor, prediction;
+
+    try {
+        status.textContent = "Analyzing image...";
+
+        const image = new Image();
+        image.src = URL.createObjectURL(file);
+        await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+        });
+
+        inputTensor = tf.tidy(() =>
+            tf.browser.fromPixels(image)
+                .resizeBilinear([224, 224])
+                .toFloat()
+                .expandDims(0)
+        );
+
+        prediction = await aiModel.executeAsync(inputTensor);
+        outputTensor = Array.isArray(prediction) ? prediction[0] : prediction;
+
+        const values = await outputTensor.data();
+        const score = values[0];
+
+        const result = score >= 0.5 ? "Visibly Affected" : "Healthy";
+        const confidence = (score >= 0.5 ? score : 1 - score) * 100;
+        const date = new Date().toLocaleString();
+
+        document.getElementById("predictionResult").textContent = result;
+        document.getElementById("confidenceValue").textContent = confidence.toFixed(2);
+        document.getElementById("confidenceBar").style.width = confidence + "%";
+        document.getElementById("previewImage").src = image.src;
+        document.getElementById("predictionDate").textContent = date;
+
+        const section = document.getElementById("resultSection");
+        section.className = "result " + (result === "Visibly Affected" ? "affected" : "");
+        section.style.display = "block";
+
+        const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
+        history.unshift({result, confidence: confidence.toFixed(2), date});
+        history.splice(10);
+        localStorage.setItem("leafHistory", JSON.stringify(history));
+        showHistory();
+
+        status.textContent = "Prediction completed.";
+
+    } catch (error) {
+        status.textContent = "Prediction failed: " + error.message;
+        console.error(error);
+    } finally {
+        if (inputTensor) inputTensor.dispose();
+        if (outputTensor) outputTensor.dispose();
+        if (Array.isArray(prediction)) prediction.forEach(t => t.dispose());
+    }
+});
+
+function showHistory() {
+    const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
+    document.getElementById("totalPredictions").textContent = history.length;
+
+    document.getElementById("historyList").innerHTML = history.length
+        ? history.map(item => `
+            <div class="history ${item.result === "Visibly Affected" ? "affected-history" : ""}">
+                <b>${item.result}</b><br>
+                Confidence: ${item.confidence}%<br>
+                <span class="small">${item.date}</span>
+            </div>
+        `).join("")
+        : '<p class="small">No predictions yet.</p>';
+}
+
+loadAIModel();
+showHistory();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+    });
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+

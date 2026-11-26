@@ -1,23 +1,23 @@
-{
-  "name": "Cucumber Leaf Screening",
-  "short_name": "Leaf Screening",
-  "description": "AI-Based Cucumber Leaf Health Detection",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "background_color": "#e8f5e9",
-  "theme_color": "#198754",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "/static/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/static/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+﻿{
+    "name":  "Cucumber Leaf Screening",
+    "short_name":  "Leaf Screening",
+    "description":  "AI-Based Cucumber Leaf Health Detection",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#e8f5e9",
+    "theme_color":  "#198754",
+    "orientation":  "portrait",
+    "icons":  [
+                  {
+                      "src":  "./static/icon-192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png"
+                  },
+                  {
+                      "src":  "./static/icon-512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png"
+                  }
+              ]
 }
