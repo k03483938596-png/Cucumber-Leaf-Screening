@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -382,13 +382,15 @@ img {
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script>
 let aiModel = null;
+let efficientModel = null;
 
 async function loadAIModel() {
     const status = document.getElementById("statusMessage");
     try {
-        status.textContent = "Loading AI model...";
+        status.textContent = "Loading AI models...";
         aiModel = await tf.loadGraphModel("./static/tfjs_model/model.json");
-        status.textContent = "AI model ready. Upload a cucumber leaf image.";
+        efficientModel = await tf.loadGraphModel("./static/efficientnet_tfjs/model.json");
+        status.textContent = "Both AI models ready. Upload a cucumber leaf image.";
     } catch (error) {
         status.textContent = "Model loading failed: " + error.message;
         console.error(error);
@@ -404,15 +406,15 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         return;
     }
 
-    if (!aiModel) {
-        status.textContent = "AI model is not ready.";
+    if (!aiModel || !efficientModel) {
+        status.textContent = "AI models are not ready.";
         return;
     }
 
-    let inputTensor, outputTensor, prediction;
+    let inputTensor, mobilePrediction, efficientPrediction;
 
     try {
-        status.textContent = "Analyzing image...";
+        status.textContent = "Analyzing image with both AI models...";
 
         const image = new Image();
         image.src = URL.createObjectURL(file);
@@ -428,11 +430,15 @@ document.getElementById("predictButton").addEventListener("click", async () => {
                 .expandDims(0)
         );
 
-        prediction = await aiModel.executeAsync(inputTensor);
-        outputTensor = Array.isArray(prediction) ? prediction[0] : prediction;
+        mobilePrediction = await aiModel.executeAsync(inputTensor);
+        efficientPrediction = await efficientModel.executeAsync(inputTensor);
 
-        const values = await outputTensor.data();
-        const score = values[0];
+        const mobileOutput = Array.isArray(mobilePrediction) ? mobilePrediction[0] : mobilePrediction;
+        const efficientOutput = Array.isArray(efficientPrediction) ? efficientPrediction[0] : efficientPrediction;
+
+        const mobileValues = await mobileOutput.data();
+        const efficientValues = await efficientOutput.data();
+        const score = (mobileValues[0] + efficientValues[0]) / 2;
 
         const result = score >= 0.5 ? "Visibly Affected" : "Healthy";
         const confidence = (score >= 0.5 ? score : 1 - score) * 100;
@@ -454,18 +460,21 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         localStorage.setItem("leafHistory", JSON.stringify(history));
         showHistory();
 
-        status.textContent = "Prediction completed.";
+        status.textContent = "Ensemble prediction completed.";
 
     } catch (error) {
         status.textContent = "Prediction failed: " + error.message;
         console.error(error);
     } finally {
         if (inputTensor) inputTensor.dispose();
-        if (outputTensor) outputTensor.dispose();
-        if (Array.isArray(prediction)) prediction.forEach(t => t.dispose());
+        [mobilePrediction, efficientPrediction].forEach(prediction => {
+            if (prediction) {
+                (Array.isArray(prediction) ? prediction : [prediction])
+                    .forEach(tensor => tensor.dispose());
+            }
+        });
     }
 });
-
 function showHistory() {
     const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
     document.getElementById("totalPredictions").textContent = history.length;
