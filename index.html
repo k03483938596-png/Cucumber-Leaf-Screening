@@ -386,6 +386,11 @@ if (!localStorage.getItem("leafDataResetV1")) {
     localStorage.removeItem("totalPredictions");
     localStorage.setItem("leafDataResetV1", "done");
 }
+if (!localStorage.getItem("leafDataResetV2")) {
+    localStorage.removeItem("leafHistory");
+    localStorage.removeItem("totalPredictions");
+    localStorage.setItem("leafDataResetV2", "done");
+}
 let aiModel = null;
 let efficientModel = null;
 
@@ -510,6 +515,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
 
