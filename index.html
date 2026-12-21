@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html>
 <head>
@@ -455,8 +455,10 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         section.style.display = "block";
 
         const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
+        const total = Math.max(Number(localStorage.getItem("totalPredictions") || 0), history.length) + 1;
+        localStorage.setItem("totalPredictions", total);
         history.unshift({result, confidence: confidence.toFixed(2), date});
-        history.splice(10);
+        
         localStorage.setItem("leafHistory", JSON.stringify(history));
         showHistory();
 
@@ -477,7 +479,7 @@ document.getElementById("predictButton").addEventListener("click", async () => {
 });
 function showHistory() {
     const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
-    document.getElementById("totalPredictions").textContent = history.length;
+    document.getElementById("totalPredictions").textContent = localStorage.getItem("totalPredictions") || "0";
 
     document.getElementById("historyList").innerHTML = history.length
         ? history.map(item => `
@@ -503,6 +505,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
 
