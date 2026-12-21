@@ -381,6 +381,11 @@ img {
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script>
+if (!localStorage.getItem("leafDataResetV1")) {
+    localStorage.removeItem("leafHistory");
+    localStorage.removeItem("totalPredictions");
+    localStorage.setItem("leafDataResetV1", "done");
+}
 let aiModel = null;
 let efficientModel = null;
 
@@ -505,6 +510,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
 
