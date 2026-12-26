@@ -325,7 +325,7 @@ img {
 
         <div class="info-item">
             <strong>Output:</strong><br>
-            Predicted class and confidence score
+            Predicted class
         </div>
 
         <div class="info-item">
@@ -357,10 +357,6 @@ img {
 
     <div id="resultSection" class="result" style="display:none;">
         <h2 id="predictionResult"></h2>
-        <h3>Confidence: <span id="confidenceValue"></span>%</h3>
-        <div class="confidence-bar">
-            <div class="confidence-fill" id="confidenceBar"></div>
-        </div>
         <img id="previewImage" style="max-width:100%;">
         <p class="small" id="predictionDate"></p>
     </div>
@@ -451,12 +447,9 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         const score = (mobileValues[0] + efficientValues[0]) / 2;
 
         const result = score >= 0.5 ? "Visibly Affected" : "Healthy";
-        const confidence = (score >= 0.5 ? score : 1 - score) * 100;
         const date = new Date().toLocaleString();
 
         document.getElementById("predictionResult").textContent = result;
-        document.getElementById("confidenceValue").textContent = confidence.toFixed(2);
-        document.getElementById("confidenceBar").style.width = confidence + "%";
         document.getElementById("previewImage").src = image.src;
         document.getElementById("predictionDate").textContent = date;
 
@@ -467,7 +460,7 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
         const total = Math.max(Number(localStorage.getItem("totalPredictions") || 0), history.length) + 1;
         localStorage.setItem("totalPredictions", total);
-        history.unshift({result, confidence: confidence.toFixed(2), date});
+        history.unshift({result, date});
         
         localStorage.setItem("leafHistory", JSON.stringify(history));
         showHistory();
@@ -495,7 +488,6 @@ function showHistory() {
         ? history.map(item => `
             <div class="history ${item.result === "Visibly Affected" ? "affected-history" : ""}">
                 <b>${item.result}</b><br>
-                Confidence: ${item.confidence}%<br>
                 <span class="small">${item.date}</span>
             </div>
         `).join("")
@@ -515,6 +507,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
 
