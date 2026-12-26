@@ -1,9 +1,9 @@
-{
+﻿{
     "name":  "Cucumber Leaf Screening",
     "short_name":  "Leaf Screening",
     "description":  "AI-Based Cucumber Leaf Health Detection",
-    "start_url":  "./",
-    "scope":  "./",
+    "start_url":  "../",
+    "scope":  "../",
     "display":  "standalone",
     "background_color":  "#e8f5e9",
     "theme_color":  "#198754",
