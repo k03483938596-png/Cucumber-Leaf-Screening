@@ -6,375 +6,282 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cucumber Leaf Screening</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #e8f5e9, #dceee2);
-    margin: 0;
-    padding: 25px 15px;
-    color: #26352b;
-}
-
-.container {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 22px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.09);
-}
-
-h1 {
-    color: #176b3a;
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #718078;
-    margin-bottom: 25px;
-}
-
-.developer {
-    text-align: center;
-    margin: 25px 0;
-    padding: 20px;
-    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
-    border: 1px solid #b7dfc1;
-    border-radius: 16px;
-}
-
-.developer .label {
-    color: #55745e;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.developer h2 {
-    color: #176b3a;
-    font-size: 25px;
-    margin: 10px 0;
-}
-
-.developer .role {
-    color: #55745e;
-    font-size: 13px;
-}
-
-.about {
-    margin: 25px 0;
-    padding: 20px;
-    background: #f7fbf7;
-    border: 1px solid #dcebdd;
-    border-radius: 15px;
-}
-
-.about h2 {
-    color: #176b3a;
-    margin-top: 0;
-    font-size: 21px;
-}
-
-.about p {
-    color: #58675d;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.info-item {
-    padding: 12px 0;
-    border-bottom: 1px solid #e3eee4;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.info-item:last-child {
-    border-bottom: none;
-}
-
-.info-item strong {
-    color: #176b3a;
-}
-
-.upload-section {
-    margin-top: 25px;
-    padding: 20px;
-    background: #f7fbf7;
-    border: 1px solid #e0eee2;
-    border-radius: 15px;
-}
-
-input[type="file"] {
-    width: 100%;
-    padding: 13px;
-    background: #f5faf6;
-    border: 1px dashed #81b88f;
-    border-radius: 10px;
-}
-
-button {
-    background: linear-gradient(135deg, #198754, #116b3c);
-    color: white;
-    border: none;
-    padding: 15px;
-    width: 100%;
-    border-radius: 10px;
-    margin-top: 15px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px #19875444;
-}
-
-.stats {
-    display: flex;
-    justify-content: center;
-    margin: 22px 0;
-}
-
-.stat-card {
-    width: 100%;
-    background: #edf7ef;
-    border: 1px solid #c8e6c9;
-    padding: 18px;
-    border-radius: 14px;
-    text-align: center;
-}
-
-.stat-card h2 {
-    color: #176b3a;
-    font-size: 28px;
-    margin: 5px 0;
-}
-
-.stat-card p {
-    color: #55745e;
-    font-size: 13px;
-    margin: 0;
-}
-
-.result {
-    padding: 22px;
-    border-radius: 16px;
-    margin-top: 25px;
-    text-align: center;
-}
-
-.healthy {
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-}
-
-.affected {
-    background: #fff0ed;
-    border: 1px solid #ffc2b8;
-}
-
-.healthy h2 {
-    color: #176b3a;
-}
-
-.affected h2 {
-    color: #c0392b;
-}
-
-.result h3 {
-    font-size: 21px;
-    margin: 12px 0;
-}
-
-img {
-    width: 100%;
-    max-height: 320px;
-    object-fit: contain;
-    border-radius: 12px;
-    margin-top: 12px;
-    background: white;
-}
-
-.confidence-bar {
-    height: 12px;
-    background: #dce5dd;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0;
-}
-
-.confidence-fill {
-    height: 100%;
-    background: #198754;
-    border-radius: 20px;
-}
-
-.history-title {
-    color: #176b3a;
-    margin-top: 30px;
-    border-bottom: 2px solid #e4eee5;
-    padding-bottom: 10px;
-}
-
-.history {
-    background: #f7faf7;
-    border-left: 4px solid #198754;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 9px;
-    line-height: 1.7;
-}
-
-.history.affected-history {
-    border-left-color: #d9534f;
-}
-
-.small {
-    color: #718078;
-    font-size: 13px;
-}
-
-.error {
-    color: #c0392b;
-    background: #fff0ed;
-    padding: 12px;
-    border-radius: 9px;
-    margin-top: 15px;
-}
-
-.footer {
-    text-align: center;
-    color: #87958a;
-    font-size: 12px;
-    margin-top: 30px;
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 12px;
-    }
-
-    .container {
-        padding: 18px;
-    }
-
-    h1 {
-        font-size: 23px;
-    }
-}
-</style>
 
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#198754">
+<meta name="theme-color" content="#03130d">
 
+
+
+
+
+
+
+
+
+
+
+<style>
+:root {
+  --bg:#020907; --panel:#071812; --panel2:#09251a; --line:#087a4a;
+  --green:#00e676; --green2:#00b85c; --white:#f5fff9; --muted:#b7d2c3;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; min-height:100vh; color:var(--white);
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(0,210,100,.18),transparent 34%),
+    radial-gradient(ellipse at 8% 92%,rgba(0,150,75,.16),transparent 30%),
+    linear-gradient(135deg,#020806,#03130d 55%,#020806);
+}
+button,input { font:inherit; }
+.app-shell { min-height:100vh; display:grid; grid-template-columns:245px minmax(0,1fr); }
+.sidebar {
+  background:rgba(1,12,8,.96); border-right:1px solid #087a4a;
+  padding:28px 18px; display:flex; flex-direction:column; gap:22px;
+  position:sticky; top:0; height:100vh;
+}
+.brand-mark {
+  width:88px;height:88px;border:2px solid var(--green);border-radius:50%;
+  display:grid;place-items:center;margin:0 auto;color:var(--green);
+  font-size:52px;box-shadow:0 0 28px #00e67633;
+}
+.brand-name { text-align:center;font-weight:800;font-size:19px;line-height:1.25; }
+.brand-sub { text-align:center;color:var(--muted);font-style:italic;line-height:1.45;font-size:13px; }
+.side-rule { height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);margin:4px 0; }
+.nav { display:grid;gap:10px; }
+.nav a {
+  color:var(--white);text-decoration:none;padding:13px 15px;border-radius:13px;
+  border:1px solid transparent;font-weight:650;transition:.2s;
+}
+.nav a:hover,.nav a.active {
+  background:linear-gradient(100deg,#00b95d,#087443);border-color:#24f39a;
+  box-shadow:0 0 18px #00e67635;
+}
+.sidebar-credit {
+  margin-top:auto;text-align:center;padding:15px 8px;border:1px solid #087a4a;
+  border-radius:15px;background:linear-gradient(145deg,#09271b,#04120c);
+}
+.sidebar-credit small {display:block;color:#d0e9da;font-style:italic;letter-spacing:1px;}
+.sidebar-credit strong {display:block;font-size:20px;font-style:italic;margin-top:7px;}
+.main {min-width:0;padding:0 28px 26px;}
+.topbar {
+  min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  border-bottom:1px solid #087a4a;position:relative;overflow:hidden;
+}
+.topbar:after {
+  content:"";position:absolute;right:-5%;top:-95px;width:55%;height:180px;
+  border:2px solid #00c96a;border-radius:50%;transform:rotate(-8deg);pointer-events:none;
+}
+.top-title {display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+.leaf-logo {font-size:43px;color:var(--green);filter:drop-shadow(0 0 12px #00e67666);}
+.top-title h1 {font-size:clamp(21px,2.4vw,30px);margin:0;color:#fff;font-weight:650;letter-spacing:.1px;}
+.top-title p {margin:5px 0 0;color:#d2e9dc;font-style:italic;}
+.online {
+  border:1px solid var(--green);border-radius:30px;padding:10px 16px;
+  color:#eafff2;white-space:nowrap;font-size:13px;background:#03150d;z-index:1;
+}
+.online:before {content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green);}
+.hero {
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);
+  align-items:center;gap:20px;padding:28px 0 22px;
+}
+.upload-section {
+  background:linear-gradient(145deg,rgba(2,25,15,.96),rgba(3,44,25,.88));
+  border:2px dashed #00d879;border-radius:24px;padding:28px 24px;text-align:center;
+  box-shadow:0 0 28px #00e67618,inset 0 0 25px #00e6760a;
+}
+.upload-icon {font-size:54px;line-height:1.2;color:#fff;}
+.upload-section h2 {font-size:clamp(19px,2.2vw,26px);margin:8px 0;color:#fff;}
+.upload-section .hint {color:#c3dfd0;font-style:italic;margin:0 0 18px;}
+input[type=file] {
+  width:100%;max-width:420px;padding:12px;color:#eafff2;background:#03150d;
+  border:1px solid #168c58;border-radius:12px;
+}
+button {
+  background:linear-gradient(110deg,#00e676,#00994c);color:#fff;border:1px solid #36ffa0;
+  padding:14px 20px;border-radius:14px;margin-top:15px;width:100%;max-width:360px;
+  font-weight:750;cursor:pointer;box-shadow:0 7px 22px #00c96a35;transition:.2s;
+}
+button:hover {transform:translateY(-2px);box-shadow:0 0 25px #00e67666;}
+#statusMessage {color:#bdebd0;min-height:20px;}
+.hero-art {
+  min-height:245px;display:grid;place-items:center;position:relative;overflow:hidden;
+  border-radius:22px;background:radial-gradient(circle,#0c6037 0,#062a1a 48%,transparent 72%);
+}
+.hero-art .big-leaf {font-size:clamp(110px,17vw,190px);filter:drop-shadow(0 0 24px #00e67666);transform:rotate(-18deg);}
+.hero-art:before,.hero-art:after {
+  content:"";position:absolute;width:210px;height:210px;border:1px solid #00d87988;border-radius:50%;
+}
+.hero-art:after {width:255px;height:255px;border-style:dashed;transform:rotate(35deg);}
+.content-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:18px;}
+.panel {
+  background:linear-gradient(145deg,rgba(4,27,17,.96),rgba(3,16,11,.96));
+  border:1px solid #087a4a;border-radius:22px;padding:20px;
+  box-shadow:0 10px 30px #0008,inset 0 1px #1c9a5b33;min-width:0;
+}
+.panel h2 {font-size:21px;margin:0 0 16px;color:#fff;display:flex;align-items:center;gap:10px;}
+.panel h2 span {color:var(--green);font-size:25px;}
+.result {
+  margin-top:0;padding:18px;border-radius:17px;text-align:left;
+  background:#062719;border:1px solid #168b53;min-height:110px;
+}
+.result h2 {font-size:25px;margin:0 0 8px;}
+.result.healthy h2 {color:#70ffad;}
+.result.affected h2 {color:#ff9999;}
+#previewImage {width:100%;max-height:260px;object-fit:contain;border-radius:14px;margin-top:12px;background:#020806;}
+#predictionDate {color:#c0ddce;}
+.info-list {display:grid;gap:0;}
+.info-row {padding:9px 0;border-bottom:1px solid #164b34;line-height:1.45;display:grid;grid-template-columns:minmax(125px,.9fr) minmax(0,1.1fr);gap:12px;font-size:14px;}
+.info-row:last-child {border-bottom:0;}
+.info-row b {color:#fff;}
+.info-row span {color:#cce5d6;}
+.stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.stat-card {
+  background:linear-gradient(145deg,#082b1b,#04140d);border:1px solid #087a4a;
+  border-radius:18px;padding:17px;text-align:center;
+}
+.stat-card p {margin:0;color:#cce5d6;font-size:13px;}
+.stat-card h2 {margin:6px 0 0;color:#fff;font-size:30px;}
+.history-panel {margin-top:18px;}
+.history-title {color:#fff;margin:0 0 14px;font-size:21px;}
+.history {
+  background:#071f14;border:1px solid #155c39;border-left:4px solid #00d879;
+  padding:14px;margin:10px 0;border-radius:12px;line-height:1.6;
+}
+.history.affected-history {border-left-color:#f06c6c;}
+.small {color:#b9d7c6;font-size:13px;}
+.error {color:#ffd0d0;background:#40191d;padding:12px;border-radius:10px;margin-top:15px;}
+.footer {text-align:center;color:#c1ddce;font-size:13px;margin-top:26px;padding:20px;border-top:1px solid #087a4a;}
+.footer strong {display:block;color:#fff;font-size:21px;font-style:italic;margin-top:6px;}
+@media(max-width:900px) {
+  .app-shell {grid-template-columns:190px minmax(0,1fr);}
+  .main {padding:0 18px 22px;}
+  .content-grid {grid-template-columns:1fr;}
+}
+@media(max-width:650px) {
+  .app-shell {display:block;}
+  .sidebar {position:relative;height:auto;padding:14px;gap:12px;border-right:0;border-bottom:1px solid #087a4a;}
+  .brand-mark {width:58px;height:58px;font-size:35px;}
+  .brand-name {font-size:16px;}
+  .brand-sub,.sidebar-credit,.side-rule {display:none;}
+  .nav {grid-template-columns:repeat(3,1fr);gap:6px;}
+  .nav a {text-align:center;padding:10px 5px;font-size:13px;}
+  .main {padding:0 13px 20px;}
+  .topbar {min-height:88px;}
+  .top-title {gap:9px;}
+  .leaf-logo {font-size:32px;}
+  .top-title h1 {font-size:18px;}
+  .top-title p {font-size:12px;}
+  .online {font-size:11px;padding:8px;}
+  .hero {grid-template-columns:1fr;padding:18px 0;}
+  .hero-art {display:none;}
+  .upload-section {padding:22px 14px;}
+  .panel {padding:16px;}
+  .info-row {grid-template-columns:1fr;gap:3px;}
+}
+</style>
+<style>
+.top-title { position:relative !important; }
+
+</style>
 </head>
 
+
 <body>
-
-<div class="container">
-
-    <h1>Cucumber Leaf Screening</h1>
-    <p class="subtitle">AI-Based Leaf Health Detection System</p>
-
-    <div class="developer">
-        <p class="label">Developed by</p>
-        <h2>Muhammad Kashif</h2>
-        <p class="role">Project Developer</p>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-mark">&#127807;</div>
+    <div class="brand-name">Cucumber Leaf<br>Health Screening</div>
+    <div class="brand-sub">AI-Based Leaf Health<br>Detection System</div>
+    <div class="side-rule"></div>
+    <nav class="nav">
+      <a class="active" href="#home">&#8962; &nbsp; Home</a>
+      <a href="#history">&#8635; &nbsp; History</a>
+      <a href="#about">&#9432; &nbsp; About</a>
+    </nav>
+    <div class="sidebar-credit">
+      <small>PROJECT DEVELOPER</small>
+      <strong>Muhammad Kashif</strong>
     </div>
+  </aside>
 
-    <!-- About Project Section -->
-    <div class="about">
-
-        <h2>About Our Project</h2>
-
-        <p>
-            This project is designed to screen cucumber leaf images
-            using Python, Deep Learning, and a CNN-based image classification system.
-            Users can upload a cucumber leaf image and receive an
-            automated health classification.
-        </p>
-
-        <div class="info-item">
-            <strong>Project Title:</strong><br>
-            Cucumber Leaf Health Screening System Using Deep Learning
+  <main class="main" id="home">
+    <header class="topbar">
+      <div class="top-title">
+        <div class="leaf-logo">&#127807;</div>
+        <div>
+          <h1>Cucumber Leaf Health Screening</h1>
+          <p>Healthy Plants &nbsp;&#8226;&nbsp; Better Harvest</p>
         </div>
+      </div>
+      <div class="online">System Online</div>
+    </header>
 
-        <div class="info-item">
-            <strong>Deep Learning Model:</strong><br>
-            MobileNetV2 + EfficientNetB0 (Ensemble)
-        </div>
-
-        <div class="info-item">
-            <strong>Classification:</strong><br>
-            Healthy Leaves / Visibly Affected Leaves
-        </div>
-
-        <div class="info-item">
-            <strong>Input:</strong><br>
-            Cucumber leaf image uploaded from a mobile phone or computer
-        </div>
-
-        <div class="info-item">
-            <strong>Output:</strong><br>
-            Predicted class
-        </div>
-
-        <div class="info-item">
-            <strong>Development Technologies:</strong><br>
-            Python, TensorFlow, Deep Learning, MobileNetV2, EfficientNetB0 and HTML/CSS
-        </div>
-
-        <div class="info-item">
-            <strong>System Purpose:</strong><br>
-            To provide an accessible image-based screening tool
-            for cucumber leaf health classification.
-        </div>
-
-    </div>
-
-    <div class="stats">
-        <div class="stat-card">
-            <p>TOTAL PREDICTIONS</p>
-            <h2 id="totalPredictions">0</h2>
-        </div>
-    </div>
-
-    <div class="upload-section">
-        <h3>Upload Cucumber Leaf Image</h3>
+    <section class="hero" id="upload">
+      <div class="upload-section">
+        <div class="upload-icon">&#8679;</div>
+        <h2>Upload Cucumber Leaf Image</h2>
+        <p class="hint">Select an image to screen its leaf health</p>
         <input type="file" id="imageInput" accept="image/*">
-        <button type="button" id="predictButton">Upload & Predict</button>
-        <p id="statusMessage" class="small"></p>
-    </div>
-
-    <div id="resultSection" class="result" style="display:none;">
-        <h2 id="predictionResult"></h2>
-        <img id="previewImage" style="max-width:100%;">
-        <p class="small" id="predictionDate"></p>
-    </div>
-
-    <h2 class="history-title">Prediction History</h2>
-    <div id="historyList">
-        <p class="small">No predictions yet.</p>
-    </div>
-
-    <div class="footer">
-        Cucumber Leaf Screening System
         <br>
-        Developed by Muhammad Kashif
-    </div>
+        <button type="button" id="predictButton">&#9635; &nbsp; Upload &amp; Predict</button>
+        <p id="statusMessage" class="small"></p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="big-leaf">&#127807;</div></div>
+    </section>
 
+    <section class="content-grid">
+      <div class="panel">
+        <h2><span>&#10022;</span> Detection Result</h2>
+        <div id="resultSection" class="result" style="display:none;">
+          <h2 id="predictionResult"></h2>
+          <img id="previewImage" style="max-width:100%;">
+          <p class="small" id="predictionDate"></p>
+        </div>
+        <p id="emptyResult" class="small">Your leaf screening result will appear here after image analysis.</p>
+      </div>
+
+      <div class="panel" id="about">
+        <h2><span>&#9635;</span> System Information</h2>
+        <div class="info-list">
+          <div class="info-row"><b>Project Title</b><span>Cucumber Leaf Health Screening System Using Deep Learning</span></div>
+          <div class="info-row"><b>Deep Learning Model</b><span>MobileNetV2 + EfficientNetB0 (Ensemble)</span></div>
+          <div class="info-row"><b>Classification</b><span>Healthy Leaves / Visibly Affected Leaves</span></div>
+          <div class="info-row"><b>Development Technologies</b><span>Python, TensorFlow, Deep Learning, HTML/CSS</span></div>
+          <div class="info-row"><b>INPUT</b><span>Cucumber Leaf Image</span></div>
+          <div class="info-row"><b>OUTPUT</b><span>Predicted Class</span></div>
+          <div class="info-row"><b>System Purpose</b><span>Image-based cucumber leaf health screening</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>TOTAL PREDICTIONS</p>
+        <h2 id="totalPredictions">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>ENSEMBLE TEST ACCURACY</p>
+        <h2>96.05%</h2>
+      </div>
+    </section>
+
+    <section class="panel history-panel" id="history">
+      <h2 class="history-title"><span>&#8635;</span> Prediction History</h2>
+      <div id="historyList">
+        <p class="small">No predictions yet.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Cucumber Leaf Health Screening System
+      <strong>Muhammad Kashif</strong>
+    </footer>
+  </main>
 </div>
-
-
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script>
 if (!localStorage.getItem("leafDataResetV1")) {
@@ -454,7 +361,8 @@ document.getElementById("predictButton").addEventListener("click", async () => {
         document.getElementById("predictionDate").textContent = date;
 
         const section = document.getElementById("resultSection");
-        section.className = "result " + (result === "Visibly Affected" ? "affected" : "");
+        section.className = "result " + (result === "Visibly Affected" ? "affected" : "healthy");
+        document.getElementById("emptyResult").style.display = "none";
         section.style.display = "block";
 
         const history = JSON.parse(localStorage.getItem("leafHistory") || "[]");
@@ -505,18 +413,9 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
 
 
 
