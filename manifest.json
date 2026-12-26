@@ -1,0 +1,23 @@
+{
+    "description":  "AI-Based Cucumber Leaf Health Detection",
+    "short_name":  "Leaf Screening",
+    "background_color":  "#e8f5e9",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "./static/icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "./static/icon-512.png"
+                  }
+              ],
+    "theme_color":  "#198754",
+    "display":  "standalone",
+    "name":  "Cucumber Leaf Screening",
+    "scope":  "https://k03483938596-png.github.io/Cucumber-Leaf-Screening/",
+    "start_url":  "https://k03483938596-png.github.io/Cucumber-Leaf-Screening/",
+    "orientation":  "portrait"
+}
