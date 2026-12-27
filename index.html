@@ -60,7 +60,7 @@ button,input { font:inherit; }
   background:linear-gradient(100deg,#00b95d,#087443);border-color:#24f39a;
   box-shadow:0 0 18px #00e67635;
 }
-.sidebar-credit {display:none;
+.sidebar-credit {
   margin-top:auto;text-align:center;padding:15px 8px;border:1px solid #087a4a;
   border-radius:15px;background:linear-gradient(145deg,#09271b,#04120c);
 }
@@ -78,7 +78,7 @@ button,input { font:inherit; }
 .top-title {display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
 .leaf-logo {font-size:43px;color:var(--green);filter:drop-shadow(0 0 12px #00e67666);}
 .top-title h1 {font-size:clamp(21px,2.4vw,30px);margin:0;color:#fff;font-weight:650;letter-spacing:.1px;}
-.top-title p {margin:5px 0 0;color:#d2e9dc;font-style:italic;}
+.top-title p {display:none;}
 .online {
   border:1px solid var(--green);border-radius:30px;padding:10px 16px;
   color:#eafff2;white-space:nowrap;font-size:13px;background:#03150d;z-index:1;
@@ -165,7 +165,7 @@ button:hover {transform:translateY(-2px);box-shadow:0 0 25px #00e67666;}
   .app-shell {display:block;}
   .sidebar {position:relative;height:auto;padding:14px;gap:12px;border-right:0;border-bottom:1px solid #087a4a;}
   .brand-mark {width:58px;height:58px;font-size:35px;}
-  .brand-name {font-size:clamp(13px,4.5vw,18px);white-space:nowrap;} .mobile-credit {display:block;text-align:center;color:#fff;font-size:13px;font-weight:700;font-style:italic;margin-top:5px;} .brand-name br {display:none;}
+  .brand-name {font-size:clamp(13px,4.5vw,18px);white-space:nowrap;} .mobile-credit {display:none;text-align:center;color:#fff;font-size:13px;font-weight:700;font-style:italic;margin-top:5px;} .brand-name br {display:none;}
   .brand-sub,.sidebar-credit,.side-rule {display:none;}
   .nav {grid-template-columns:repeat(3,1fr);gap:6px;}
   .nav a {text-align:center;padding:10px 5px;font-size:13px;}
@@ -416,6 +416,8 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
+
 
 
 
