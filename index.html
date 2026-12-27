@@ -78,7 +78,7 @@ button,input { font:inherit; }
 .top-title {display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
 .leaf-logo {font-size:43px;color:var(--green);filter:drop-shadow(0 0 12px #00e67666);}
 .top-title h1 {font-size:clamp(21px,2.4vw,30px);margin:0;color:#fff;font-weight:650;letter-spacing:.1px;}
-.top-title p {display:none;}
+.top-title p {display:block;margin:5px 0 0;color:#fff;font-weight:700;text-align:center;font-style:italic;}
 .online {
   border:1px solid var(--green);border-radius:30px;padding:10px 16px;
   color:#eafff2;white-space:nowrap;font-size:13px;background:#03150d;z-index:1;
@@ -174,7 +174,7 @@ button:hover {transform:translateY(-2px);box-shadow:0 0 25px #00e67666;}
   .top-title {gap:9px;}
   .leaf-logo {font-size:32px;}
   .top-title h1 {font-size:18px;}
-  .top-title p {display:none;}
+  .top-title p {display:block;margin:5px 0 0;color:#fff;font-weight:700;text-align:center;font-style:italic;}
   .online {font-size:11px;padding:8px;}
   .hero {grid-template-columns:1fr;padding:18px 0;}
   .hero-art {display:none;}
@@ -214,6 +214,7 @@ button:hover {transform:translateY(-2px);box-shadow:0 0 25px #00e67666;}
         <div class="leaf-logo">&#127807;</div>
         <div>
           <h1>Cucumber Leaf Health Screening</h1>
+          <p><strong>Developed by Muhammad Kashif</strong></p>
         </div>
       </div>
       <div class="online">System Online</div>
@@ -414,6 +415,7 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
 
